@@ -114,8 +114,8 @@ const okRd=d=>d&&Number.isFinite(d.n)&&Number.isFinite(d.seed)&&typeof d.sk==='s
 const newer=(a,b)=>!b||a.n>b.n||a.n===b.n&&a.seed>b.seed;
 const peers=()=>room?room.peers():[];
 
-// ---- oda bağlantısı: iki ücretsiz genel aktarıcıya birden yazar, biri çökerse diğeri yeter
-const SERVERS=self.TESTSRV||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+// ---- oda bağlantısı: üç ücretsiz genel aktarıcıya birden yazar, biri çökerse diğeri yeter
+const SERVERS=self.TESTSRV||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 function connect(code){
   const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>(v%36).toString(36)).join(''),base='biletsizler-lunapark-v1/'+code+'/',P=new Map([[id,{p:{},q:0,at:0}]]),fs=[],t0=now();
   let q=Date.now(),dirty=true,sent=0,snap=null;
