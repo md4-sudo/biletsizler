@@ -229,8 +229,9 @@ try{$('nick').value=localStorage.getItem('pazar-ad')||''}catch{}
 // ---- 3B sahne
 // BASAMAK 0..12: gerçekçilik adımları. Denemek için adrese ?basamak=5 gibi yazılır.
 // 1 kabartma 2 model 3 çoğaltma 4 normal 5 PBR 6 gölge 7 AO 8 gökyüzü ışığı 9 (pus, istenmedi) 10 parçacık 11 ışıma 12 renk
-const BASAMAK=clamp(+(new URLSearchParams(location.search).get('basamak')??12),0,12),on=k=>BASAMAK>=k;
-const T=THREE,ren=new T.WebGLRenderer({canvas:cv,antialias:!on(11),powerPreference:'high-performance'}),GL=ren.getContext();
+const GLOK=(()=>{try{const k=document.createElement('canvas');return!!(k.getContext('webgl2')||k.getContext('webgl'))}catch{return false}})();
+const BASAMAK=!GLOK?0:clamp(+(new URLSearchParams(location.search).get('basamak')??12),0,12),on=k=>BASAMAK>=k;
+const T=THREE,ren=!GLOK?{getContext:()=>({getExtension(){}}),capabilities:{},shadowMap:{},setPixelRatio(){},getPixelRatio:()=>1,setSize(){},render(){}}:new T.WebGLRenderer({canvas:cv,antialias:!on(11),powerPreference:'high-performance'}),GL=ren.getContext();
 const POST=on(11)&&ren.capabilities.isWebGL2&&!!(GL.getExtension('EXT_color_buffer_float')||GL.getExtension('EXT_color_buffer_half_float'));
 ren.outputEncoding=POST?T.LinearEncoding:T.sRGBEncoding;if(!POST&&on(5)){ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=1.05}
 const SUN=new T.Vector3(-.62,.5,.6).normalize();
@@ -597,7 +598,7 @@ function frame(){
   if(WAT&&!calm)wave(n);const pxs=bh*ren.getPixelRatio()*.9;if(FNT){FNT.visible=!calm;FNT.material.uniforms.t.value=n%1000;FNT.material.uniforms.px.value=pxs}if(DST){DST.material.uniforms.px.value=pxs;puff(dt)}
   if(FX)FX.draw(n);else{ren.render(sc,cam);if(first===2)ren.shadowMap.autoUpdate=false}first++;
 }
-requestAnimationFrame(frame);
+requestAnimationFrame(frame);if(!GLOK)$('how').textContent='Bu tarayıcı 3B görüntüyü açamıyor. Safari ya da Chrome ile dene.';
 setInterval(()=>{if(G&&!G.solo)send(true);if(!$('card').hidden)lobby()},700);
 
 lobby();
