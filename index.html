@@ -64,16 +64,16 @@ input{width:100%;padding:8px 14px;box-shadow:inset 0 0 0 2px var(--ink);backgrou
 #tip2{display:none;font-size:15px;font-weight:700;color:#12718a}
 @media(display-mode:browser) and (pointer:coarse){#tip2{display:block}}
 #hud{padding-top:max(8px,env(safe-area-inset-top))}
-#map{left:max(12px,env(safe-area-inset-left))}#jobs{right:max(12px,env(safe-area-inset-right))}
-#arrow{left:calc(max(12px,env(safe-area-inset-left)) + 35px)}
-#grab,#zoom{right:max(20px,env(safe-area-inset-right))}
+#map{left:max(12px,var(--sl,env(safe-area-inset-left)))}#jobs{right:max(12px,var(--sr,env(safe-area-inset-right)))}
+#arrow{left:calc(max(12px,var(--sl,env(safe-area-inset-left))) + 35px)}
+#grab,#zoom{right:max(20px,var(--sr,env(safe-area-inset-right)))}
 @media(max-height:480px){
 #hud{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);min-height:0;padding:3px 16px;border-radius:14px;background:#0d3b44d9;pointer-events:none;white-space:nowrap}
 #hud b:empty{display:none}
-#map{width:104px;height:104px;top:10px}#arrow{top:118px;left:calc(max(12px,env(safe-area-inset-left)) + 28px)}#jobs{top:10px}
-#grab{bottom:max(16px,env(safe-area-inset-bottom))}#zoom{bottom:max(20px,env(safe-area-inset-bottom));right:calc(max(20px,env(safe-area-inset-right)) + 98px)}
-#spec{bottom:max(12px,env(safe-area-inset-bottom))}#say{bottom:auto;top:46px}
-#card{padding:44px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))!important}
+#map{width:104px;height:104px;top:10px}#arrow{top:118px;left:calc(max(12px,var(--sl,env(safe-area-inset-left))) + 28px)}#jobs{top:10px}
+#grab{bottom:max(16px,var(--sb,env(safe-area-inset-bottom)))}#zoom{bottom:max(20px,var(--sb,env(safe-area-inset-bottom)));right:calc(max(20px,var(--sr,env(safe-area-inset-right))) + 98px)}
+#spec{bottom:max(12px,var(--sb,env(safe-area-inset-bottom)))}#say{bottom:auto;top:46px}
+#card{padding:44px max(16px,var(--sr,env(safe-area-inset-right))) 16px max(16px,var(--sl,env(safe-area-inset-left)))!important}
 #tip2{grid-column:1/-1;order:3}}
 </style></head><body>
 <div id="hud"><span id="task">Kalabalığa karış</span><b id="clock"></b></div>
@@ -2034,5 +2034,16 @@ var _a, _b;
     if (!$("card").hidden) lobby2();
   }, 700);
   lobby2();
+  {
+    const q = new URLSearchParams(location.search);
+    if (q.get("kahve")) {
+      const n = (q.get("ad") || "").slice(0, 14);
+      if (n) $("nick").value = n;
+      $("inv").style.display = "none";
+      $("tip2").style.display = "none";
+      lobby2();
+      if ($("nick").value.trim() && clean($("code").value).length === 4) $("go").click();
+    }
+  }
 }
 </script></body></html>
