@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><script>window.onerror=function(m,f,l){if(document.getElementById('hata'))return;var d=document.createElement('div');d.id='hata';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;background:#fff;color:#a00;padding:10px;border-radius:10px;font:15px sans-serif;z-index:99';d.textContent='Sayfa bu cihazda tam açılamadı. Ekran görüntüsü at: '+m+' ('+l+')';(document.body||document.documentElement).appendChild(d)};</script><script>(function(){var V='my91c85l';function k(){var o=document.getElementById('kod');if(self.TESTSRV||self.INROOM||(o&&!o.hidden))return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var p=new URLSearchParams(location.search);if(self.INROOM||(o&&!o.hidden))return;if(d.v&&d.v!==V&&p.get('y')!==d.v){p.set('y',d.v);location.replace(location.pathname+'?'+p+location.hash)}}).catch(function(){})}k();addEventListener('pageshow',function(e){if(e.persisted)k()});document.addEventListener('visibilitychange',function(){if(!document.hidden)k()})})();</script>
+<html lang="tr"><head><meta charset="utf-8"><script>window.onerror=function(m,f,l){if(document.getElementById('hata'))return;var d=document.createElement('div');d.id='hata';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;background:#fff;color:#a00;padding:10px;border-radius:10px;font:15px sans-serif;z-index:99';d.textContent='Sayfa bu cihazda tam açılamadı. Ekran görüntüsü at: '+m+' ('+l+')';(document.body||document.documentElement).appendChild(d)};</script><script>(function(){var V='my9a867c';function k(){var o=document.getElementById('kod');if(self.TESTSRV||self.INROOM||(o&&!o.hidden))return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var p=new URLSearchParams(location.search);if(self.INROOM||(o&&!o.hidden))return;if(d.v&&d.v!==V&&p.get('y')!==d.v){p.set('y',d.v);location.replace(location.pathname+'?'+p+location.hash)}}).catch(function(){})}k();addEventListener('pageshow',function(e){if(e.persisted)k()});document.addEventListener('visibilitychange',function(){if(!document.hidden)k()})})();</script>
 <title>Biletsizler</title>
 <meta name="claude:search" content="A Turkish-language 3D online party game for 2 to 6 friends, set in a sunset funfair with a big wheel, carousel and snack stands. One player is the security guard; the others hide among computer-controlled visitors and quietly collect three snacks. Third-person hide and seek, blend-in-with-the-crowd game with touch and keyboard controls and a solo practice mode.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -34,6 +34,7 @@ canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;to
 #jobs{position:absolute;right:12px;top:12px;max-width:190px;background:#fffffff0;border-radius:14px;padding:8px 12px;font:700 14px/1.35 "Baloo 2",sans-serif;pointer-events:none}
 #jobs b{display:block;color:var(--red);font-size:15px}
 #jobs s{display:block;color:#5e7478;font-weight:500}#jobs span{display:block}
+#jobs .lv{display:flex;align-items:center;gap:4px;margin-bottom:3px}#jobs .lv i{width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 2px #0d3b4455}#jobs .lv i.on{background:var(--red);box-shadow:none}#jobs b.w{color:#12718a;margin-top:3px}#bar.w i{background:#1787a0}
 #what{position:absolute;left:50%;bottom:114px;transform:translateX(-50%);background:var(--sun);border-radius:10px;padding:2px 12px;font-weight:700;white-space:nowrap;pointer-events:none}
 #spec{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 5px 0 var(--ink)}
 #spec button{width:48px;padding:0;font-size:28px;line-height:1}#spec span{min-width:96px;text-align:center;font-weight:800}
@@ -41,7 +42,7 @@ canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;to
 @media(orientation:portrait) and (pointer:coarse){#tip{display:block}}
 #opts{display:flex;gap:10px}#opts label{flex:1;font-weight:700;font-size:15px}
 select{display:block;width:100%;font:inherit;font-size:16px;min-height:46px;border:0;border-radius:14px;padding:6px 10px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-@media(max-height:480px){#hud{min-height:38px;padding:2px 16px}#hud b{font-size:20px}#jobs{font-size:13px;line-height:1.22}#grab{width:84px;height:84px;bottom:18px}#zoom{bottom:112px}#bar{bottom:56px}#what{bottom:80px}#say{bottom:112px}
+@media(max-height:480px){#hud{min-height:38px;padding:2px 16px}#hud b{font-size:20px}#jobs{font-size:13px;line-height:1.22}#grab{width:84px;height:84px;bottom:18px}#zoom{bottom:112px}#bar{bottom:14px}#what{bottom:38px;font-size:15px}#say{bottom:112px}
 #card{place-items:start center!important;padding:10px 16px!important}#card>div{max-width:660px!important;grid-template-columns:1fr 1fr;padding:12px 18px;gap:8px 12px;align-items:end}#card h1{font-size:28px}#card h2,#how,#opts,#list,#kod{grid-column:1/-1}#how{font-size:15px;line-height:1.25}#card button,#card input,#card select{min-height:44px}#kod{font-size:32px;padding:6px 0 2px}#net{align-self:center}#opts,#kod,#list,#tip{order:1}#net,#card button{order:2}}
 #joy,#nub{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
 #joy{width:112px;height:112px;background:#0d3b4455}
@@ -116,58 +117,81 @@ input{width:100%;padding:8px 14px;box-shadow:inset 0 0 0 2px var(--ink);backgrou
 <script>
 var _a, _b;
 {
-  let route2 = function(r, goals, D) {
-    const j = (w) => r() * w * 2 - w;
-    let x = pick(r, XS) + j(30), y = pick(r, YS) + j(30), t = 0;
+  let route2 = function(r, goals, D, bk, pj = 0) {
+    const j = (w) => r() * w * 2 - w, d2 = (ax, ay, bx, by) => (ax - bx) * (ax - bx) + (ay - by) * (ay - by);
+    let x = 0, y = 0, t = 0;
     const seg = [], buy = [];
+    for (let k = 0; k < 9; k++) {
+      x = pick(r, XS) + j(30);
+      y = pick(r, YS) + j(30);
+      if (!atSpot(x, y)) break;
+    }
     const to = (nx, ny) => {
-      const d = Math.hypot(nx - x, ny - y);
+      const d = Math.sqrt(d2(nx, ny, x, y));
       if (d < 1) return;
       seg.push({ t, e: t + d / V, x, y, nx, ny });
       t += d / V;
       x = nx;
       y = ny;
     };
-    const wait = (s) => {
-      seg.push({ t, e: t + s, x, y, nx: x, ny: y });
+    const wait = (s, job) => {
+      seg.push({ t, e: t + s, x, y, nx: x, ny: y, j: job });
       t += s;
     };
+    const plan = (nx, ny) => {
+      if (clear(x, y, nx, ny)) return [[nx, ny]];
+      const a = nearest(AISLE, x) + j(36), b = nearest(AISLE, nx) + j(36), w = nearest(YS, (y + ny) / 2) + j(16);
+      return [[a, y], [a, w], [b, w], [b, ny], [nx, ny]];
+    };
+    const len = (p) => {
+      let a = x, b = y, l = 0;
+      for (const [u, v] of p) {
+        l += Math.sqrt(d2(u, v, a, b));
+        a = u;
+        b = v;
+      }
+      return l;
+    };
+    const side = (s) => [s.fx + (r() < 0.5 ? -1 : 1) * (10 + r() * (s.t === void 0 ? 12 : 26)), s.fy + j(s.t === void 0 ? 8 : 14)];
     wait(r() * 3);
     while (t < D + 30) {
-      const g = goals && goals.length && t > 8 ? goals.shift() : null, near2 = () => [pick(r, SPOT), pick(r, SPOT), pick(r, SPOT)].sort((a, b) => Math.hypot(a.fx - x, a.fy - y) - Math.hypot(b.fx - x, b.fy - y))[0], s = g != null ? SPOT[g] : r() < 0.75 ? near2() : null;
-      let nx = 0, ny = 0;
-      if (s) {
-        nx = s.fx + j(s.t === void 0 ? 16 : 34);
-        ny = s.fy + j(s.t === void 0 ? 10 : 20);
-      } else {
-        for (let k = 0; k < 8; k++) {
-          nx = clamp(x + j(620), 60, W - 60);
-          ny = clamp(y + j(620), 60, H - 60);
-          if (!shut(nx, ny)) break;
-        }
-        if (shut(nx, ny)) {
-          nx = pick(r, XS);
-          ny = pick(r, YS);
-        }
-      }
-      if (clear(x, y, nx, ny)) to(nx, ny);
-      else {
-        const a = nearest(AISLE, x) + j(36), b = nearest(AISLE, nx) + j(36), w = nearest(YS, (y + ny) / 2) + j(16);
-        to(a, y);
-        to(a, w);
-        to(b, w);
-        to(b, ny);
-        to(nx, ny);
-      }
+      const g = goals && goals.length && t > 8 ? goals.shift() : null;
       if (g != null) {
-        wait(HOLD + 0.2);
+        for (const q of plan(...side(SPOT[g]))) to(...q);
+        wait(HOLD + 0.2, 1);
         buy.push({ t, g });
         wait(r() * 2);
-      } else wait(0.8 + r() * 3.6);
+        continue;
+      }
+      let p = null;
+      if (bk && r() < pj) for (let k = 0; k < 4 && !p; k++) {
+        const c = [0, 0, 0].map(() => r() * SPOT.length | 0).sort((a, b) => d2(SPOT[a].fx, SPOT[a].fy, x, y) - d2(SPOT[b].fx, SPOT[b].fy, x, y))[0], q = plan(...side(SPOT[c])), A = Math.round((t + len(q) / V) * 50) / 50, B2 = A + HOLD + 1.6, l = bk[c] = bk[c] || [];
+        if (!l.some(([u, v]) => A - 1.5 < v && B2 + 1.5 > u)) {
+          l.push([A, B2]);
+          p = q;
+        }
+      }
+      if (p) {
+        for (const q of p) to(...q);
+        wait(HOLD + 0.1 + r() * 1.3, 1);
+        continue;
+      }
+      let nx = 0, ny = 0;
+      for (let k = 0; k < 12; k++) {
+        nx = clamp(x + j(620), 60, W - 60);
+        ny = clamp(y + j(620), 60, H - 60);
+        if (!shut(nx, ny) && !atSpot(nx, ny)) break;
+      }
+      if (shut(nx, ny) || atSpot(nx, ny)) {
+        nx = pick(r, AISLE);
+        ny = pick(r, YS);
+      }
+      for (const q of plan(nx, ny)) to(...q);
+      wait(atSpot(x, y) ? 0.05 : 0.8 + r() * 3.6);
     }
     return { seg, buy };
   }, connect2 = function(code2) {
-    const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (v) => (v % 36).toString(36)).join(""), base = "biletsizler-lunapark-v5/" + code2 + "/", P = /* @__PURE__ */ new Map([[id, { p: {}, q: 0, at: 0 }]]), fs = [], t0 = now();
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(8)), (v) => (v % 36).toString(36)).join(""), base = "biletsizler-lunapark-v6/" + code2 + "/", P = /* @__PURE__ */ new Map([[id, { p: {}, q: 0, at: 0 }]]), fs = [], t0 = now();
     let q = Date.now(), dirty = true, sent = 0, snap = null;
     const list = () => snap || (snap = [...P].map(([k, v]) => ({ peer: k, sameTab: k === id, kind: "viewer", presence: v.p }))), fire = () => {
       snap = null;
@@ -236,7 +260,11 @@ var _a, _b;
     }, connected: () => cs.some((m) => m.connected), slow: () => now() - t0 > 12 };
   }, build2 = function(rd, solo, t0 = 0) {
     const r = rng(rd.seed), g = { C: rd.c || 60, rd, solo, start: now() - t0, npc: [], hid: {}, ding: [], end: null, catch: [], wrong: [], log: [], late: [], hold: 0, at: -1, K: rd.k || 5, D: rd.d || 240 };
-    for (let i = 0; i < g.C; i++) g.npc.push({ ...route2(r, null, g.D), look: look(r) });
+    const bk = [];
+    for (let i = 0; i < g.C; i++) {
+      const q = rng(rd.seed + i * 7919 + 1);
+      g.npc.push({ look: look(q), ...route2(q, null, g.D, bk, clamp(90 / (8 * g.C - 80), 0.1, 0.45)) });
+    }
     const shuffle = () => {
       const a = SPOT.map((_, i) => i);
       for (let i = a.length - 1; i; i--) {
@@ -247,7 +275,7 @@ var _a, _b;
     };
     for (const id of rd.ids) {
       if (id === rd.sk) continue;
-      const goals = shuffle(), h = { look: look(r), goals, x: pick(r, AISLE), y: pick(r, YS) + r() * 30 - 15, m: false, f: 0, k: 0, d: 0 };
+      const goals = shuffle(), h = { look: look(r), goals, x: pick(r, AISLE), y: pick(r, YS) + r() * 30 - 15, m: false, f: 0, k: 0, d: 0, lv: 0, lt: -99, wh: [] };
       h.tx = h.x;
       h.ty = h.y;
       if (solo) h.path = route2(r, [...goals], g.D);
@@ -280,7 +308,7 @@ var _a, _b;
     lastSend = t;
     const p = { rd: G.rd, t: +el().toFixed(2) }, n = G.rd.seed, pk = (o) => ({ n, x: Math.round(o.x), y: Math.round(o.y), m: o.m, f: +o.f.toFixed(2) });
     if (G.role === "sk") p.s = { ...pk(G.sk), c: G.catch, w: G.wrong, r: G.end || "" };
-    if (G.role === "hid") p.h = { ...pk(G.hid[me]), d: G.hid[me].d };
+    if (G.role === "hid") p.h = { ...pk(G.hid[me]), d: G.hid[me].d, lv: G.hid[me].lv };
     room.presence(p).catch(() => {
     });
   }, hear2 = function(ps) {
@@ -315,23 +343,39 @@ var _a, _b;
       }
       if (o && h && h.n === G.rd.seed) {
         put(o, h);
-        for (let j = 0; j < G.K; j++) if ((h.d | 0) >> j & 1 && !(o.d >> j & 1)) bought2(o, j);
+        for (let j = 0; j < G.K; j++) if ((h.d | 0) >> j & 1 && !(o.d >> j & 1)) bought2(o, j, h.lv);
+        if (Number.isFinite(h.lv)) o.lv = clamp(h.lv | 0, 0, 5);
       }
     }
     if (!$("card").hidden) lobby2();
-  }, bought2 = function(h, j) {
+  }, bought2 = function(h, j, lv) {
+    const n = now();
     h.d |= 1 << j;
     h.k++;
-    G.late.push({ g: h.goals[j], t: now() });
+    h.lv = Number.isFinite(lv) ? clamp(lv | 0, 0, 5) : Math.min(5, h.lv + (n - h.lt < 30 ? 2 : 1));
+    h.lt = n;
+    const u = h.goals.filter((q, i) => !(h.d >> i & 1));
+    G.late.push({ g: h.goals[j], t: n, lv: h.lv, rem: h.lv > 3 && u.length ? u[(j * 5 + h.k) % u.length] : null });
+  }, whites2 = function(h) {
+    while (h.wh.length < 2) {
+      let q = 0;
+      for (let k = 0; k < 40; k++) {
+        q = Math.random() * SPOT.length | 0;
+        if (!h.goals.includes(q) && !h.wh.includes(q) && q !== h.lw && (k > 25 || Math.hypot(SPOT[q].fx - h.x, SPOT[q].fy - h.y) < 1100)) break;
+      }
+      h.wh.push(q);
+    }
+    return h.wh;
   }, notify2 = function(n) {
     G.late = G.late.filter((q) => {
-      if (n - q.t < 3) return true;
-      G.ding.push({ g: q.g, t: n });
+      if (n - q.t < (q.lv < 2 ? 15 : q.lv < 4 ? 8 : 0)) return true;
+      q.s = n;
+      if (q.lv > 1) G.ding.push({ g: q.g, t: n });
       G.log.push(q);
-      if (G.role === "sk") say("Şüpheli hareket: " + SPOT[q.g].n, 3);
+      if (G.role === "sk") say(q.lv < 2 ? "Bir görev yapıldı: " + SPOT[q.g].job : "Şüpheli hareket: " + SPOT[q.g].n + (q.rem != null ? ". Hedeflerinden biri: " + SPOT[q.rem].n : ""), 4);
       return false;
     });
-    G.log = G.log.filter((q) => n - q.t < 18);
+    G.log = G.log.filter((q) => n - q.s < 18);
   }, finish2 = function(r, why) {
     if (G.end) return;
     G.end = r;
@@ -543,23 +587,30 @@ var _a, _b;
     if (g.userData.s !== s) {
       g.userData.s = s;
       (_a2 = g.material.map) == null ? void 0 : _a2.dispose();
-      let w = 0;
       g.material.map = tex(512, 64, (k) => {
-        k.font = '700 40px "Baloo 2",sans-serif';
-        w = Math.min(508, k.measureText(s).width + 32);
-        k.fillStyle = col;
-        k.beginPath();
-        k.rect(256 - w / 2, 4, w, 56);
-        k.fill();
-        k.fillStyle = "#fff";
+        k.font = '700 34px "Baloo 2",system-ui,sans-serif';
         k.textAlign = "center";
         k.textBaseline = "middle";
-        k.fillText(s, 256, 35, 480);
+        k.lineJoin = "round";
+        const w = Math.min(440, k.measureText(s).width);
+        if (col) {
+          k.fillStyle = col;
+          k.strokeStyle = "#0b2a31cc";
+          k.lineWidth = 5;
+          k.beginPath();
+          k.arc(256 - w / 2 - 14, 33, 8, 0, 7);
+          k.stroke();
+          k.fill();
+        }
+        k.strokeStyle = "#0b2a31d9";
+        k.lineWidth = 7;
+        k.strokeText(s, 256, 35, 440);
+        k.fillStyle = "#fff";
+        k.fillText(s, 256, 35, 440);
       });
       g.material.needsUpdate = true;
-      g.scale.set(128, 16, 1);
     }
-    const e = Math.max(0.4, Math.min(big, Math.hypot(x - cam.position.x, z - cam.position.z) / 330));
+    const e = Math.max(0.6, Math.min(big, Math.hypot(x - cam.position.x, z - cam.position.z) / 290));
     g.scale.set(128 * e, 16 * e, 1);
     g.material.opacity = al;
     g.position.set(x, y, z);
@@ -685,13 +736,29 @@ var _a, _b;
       const a = x - who.x, b = y - who.y, l = Math.hypot(a, b), m = Math.min(1, 530 / (l || 1));
       return [who.x + a * m, who.y + b * m];
     };
-    for (const q of todo) dot(...edge(q.s.fx, q.s.fy), 40, "#ffb400");
+    for (const q of todo) dot(...edge(q.s.fx, q.s.fy), q.w ? 26 : 40, q.w ? "#0d3b44" : "#e23d2e");
+    if (G.role === "hid" && !out(me)) {
+      const [x, y] = edge(G.sk.x, G.sk.y);
+      k.fillStyle = "#0d3b44";
+      k.beginPath();
+      k.arc(x, y, 64, 0, 7);
+      k.fill();
+      k.fillStyle = "#fff";
+      k.beginPath();
+      k.arc(x, y, 48, 0, 7);
+      k.fill();
+      k.fillStyle = "#0d3b44";
+      k.beginPath();
+      k.arc(x, y, 22, 0, 7);
+      k.fill();
+    }
+    ;
     if (G.role === "hid") {
       for (const id in G.hid) if (id !== me && !out(id)) dot(...edge(G.hid[id].x, G.hid[id].y), 38, "#7a4fb0");
     }
     if (G.role === "sk") for (const d of G.log) {
-      const a = n - d.t;
-      if (a >= 18) continue;
+      const a = n - d.s;
+      if (a >= 18 || d.lv < 2) continue;
       const [x, y] = edge(SPOT[d.g].fx, SPOT[d.g].fy);
       k.globalAlpha = 1 - a / 20;
       dot(x, y, 62, "#e23d2e");
@@ -745,14 +812,40 @@ var _a, _b;
       if (G.role === "hid") {
         if (!out(me)) {
           walk2(h, V, dt);
-          const j2 = t > PREP && !h.m ? h.goals.findIndex((q, i) => !(h.d >> i & 1) && Math.hypot(h.x - SPOT[q].fx, h.y - SPOT[q].fy) < 58) : -1;
-          if (j2 < 0 || j2 !== G.at) G.hold = 0;
+          const on2 = (q) => Math.hypot(h.x - SPOT[q].fx, h.y - SPOT[q].fy) < 58, st2 = t > PREP && !h.m;
+          whites2(h);
+          let j2 = st2 ? h.goals.findIndex((q, i) => !(h.d >> i & 1) && on2(q)) : -1;
+          if (j2 < 0 && st2) {
+            const w = h.wh.findIndex(on2);
+            if (w >= 0) j2 = 100 + w;
+          }
+          if (j2 < 0 || j2 !== G.at) {
+            G.hold = 0;
+            G.warn = 0;
+          }
           G.at = j2;
           if (j2 >= 0) {
+            const q = j2 > 99 ? h.wh[j2 - 100] : h.goals[j2];
             G.hold += Math.min(0.4, raw);
+            if (!G.warn && g.npc.some((p) => {
+              const a = at(p, t);
+              return a.a && Math.hypot(a.x - SPOT[q].fx, a.y - SPOT[q].fy) < 58;
+            })) {
+              G.warn = 1;
+              say("Dikkat, burada biri daha var! Açığa çıkıyorsun.", 3);
+            }
             if (G.hold > HOLD) {
               G.hold = 0;
-              bought2(h, j2);
+              if (j2 > 99) {
+                h.lw = q;
+                h.wh.splice(j2 - 100, 1);
+                h.lv = Math.max(0, h.lv - 1);
+                say("Aranma seviyen: " + h.lv + "/5");
+              } else {
+                const o = h.lv;
+                bought2(h, j2);
+                if (h.lv - o > 1) say("Çok hızlı! Aranma seviyen " + h.lv + "/5", 3);
+              }
               send2(true);
             }
           }
@@ -792,7 +885,7 @@ var _a, _b;
       c.p = c.i != null ? at(c.o, t) : c.o;
       if (G && G.end) c.p = { ...c.p, m: c.i != null && c.p.m };
       c.hide = c.id && gone[c.id] && out(c.id) && !G.catch.includes(c.id);
-      c.act = !c.v && !c.p.m && !(G && G.end) && SPOT.some((q) => Math.abs(q.fx - c.p.x) < 58 && Math.hypot(q.fx - c.p.x, q.fy - c.p.y) < 58);
+      c.act = c.i != null ? !(G && G.end) && !!c.p.a : !c.v && !c.p.m && !(G && G.end) && SPOT.some((q) => Math.abs(q.fx - c.p.x) < 58 && Math.hypot(q.fx - c.p.x, q.fy - c.p.y) < 58);
       if (c.hide || !G) return;
       if (c.id && G.catch.includes(c.id)) {
         if (Math.hypot(c.p.x - cam.position.x, c.p.y - cam.position.z) < 620) tag2(c.id, c.p.x, 64, c.p.y, (names[c.id] || "Biletsiz") + " ✓", "#c22c1f", 0.8, 0.62);
@@ -844,19 +937,31 @@ var _a, _b;
         for (const [q, o] of m.userData.cab) q.position.set(w.x + Math.cos(a + o) * w.R, w.y + Math.sin(a + o) * w.R, w.z);
       }
     }
+    {
+      const v = run && G.role === "hid" && !seen;
+      GLINE.visible = !!v;
+      if (v) {
+        const o = G.sk, e = Math.max(1, Math.min(3, Math.hypot(o.x - cam.position.x, o.y - cam.position.z) / 1100));
+        GLINE.scale.set(34 * e, 68 * e, 1);
+        GLINE.position.set(o.x, 32 * e, o.y);
+        tag2("sk", o.x, 70 * e, o.y, "Güvenlik", "#e23d2e");
+      }
+    }
     const todo = run && G.role === "hid" && !seen ? h.goals.map((q, i) => ({ s: SPOT[q], i })).filter((q) => !(h.d >> q.i & 1)) : [];
     for (const q of todo) q.r = Math.hypot(q.s.fx - h.x, q.s.fy - h.y);
     todo.sort((a, b) => a.r - b.r);
-    const goal = (_a2 = todo[0]) == null ? void 0 : _a2.s;
+    const goal = (_a2 = todo[0]) == null ? void 0 : _a2.s, wt = run && G.role === "hid" && !seen ? h.wh.map((q) => ({ s: SPOT[q], w: 1, r: Math.hypot(SPOT[q].fx - h.x, SPOT[q].fy - h.y) })) : [], all2 = [...todo, ...wt];
     MARK.forEach((m, i) => {
-      const q = todo[i];
+      const q = all2[i];
       m.visible = !!q;
       if (q) {
         const s = q.s;
         m.position.set(s.ox, s.oh / 2 + 1, s.oy);
         m.scale.set(s.ow, s.oh, s.od);
-        m.material.opacity = i ? 0.5 : 1;
-        tag2("g" + i, s.ox, s.oh + 16, s.oy, s.n + " " + Math.max(10, Math.round(q.r * 0.035 / 10) * 10) + " m", i ? "#0d3b44" : "#e23d2e", i ? 0.75 : 1);
+        m.material.color.set(q.w ? "#ffffff" : "#ff3b2a");
+        if (POST) m.material.color.multiplyScalar(2);
+        m.material.opacity = q.w ? 0.7 : i ? 0.6 : 1;
+        tag2("g" + i, s.ox, s.oh + 14, s.oy, s.n + " " + Math.max(10, Math.round(q.r * 0.035 / 10) * 10) + " m", q.w ? "#ffffff" : "#e23d2e", i ? 0.8 : 1);
       }
     });
     goalB.visible = goalR.visible = !!goal;
@@ -939,11 +1044,11 @@ var _a, _b;
       const sk = G.role === "sk";
       $("role").className = sk ? "" : "see";
       txt("rt", sk ? "Güvenlik sensin" : "Ziyaretçi gibi davran");
-      txt("rp", sk ? "Biletsiz girenleri bul. Solda sürükle: yürü. Sağda sürükle: etrafa bak. Yakınındaki kişiye dokun ya da Yakala’ya bas. 5 yanlış hakkın var. Biri görev yapınca yerini görürsün." + (bw < bh ? " Telefonu yan çevirirsen daha geniş görürsün." : "") : (bw < bh ? "Telefonu yan çevirirsen daha geniş görürsün. " : "") + "Solda sürükle: yürü. Sağda sürükle: etrafa bak. Beyaz çerçeveli görev yerlerinde kıpırdamadan dur. " + G.K + " görevi yakalanmadan bitir.");
+      txt("rp", sk ? "Biletsiz girenleri bul. Solda sürükle: yürü. Sağda sürükle: etrafa bak. Yakınındaki kişiye dokun ya da Yakala’ya bas. 5 yanlış hakkın var. Bir görev yerinde aynı anda iki kişi varsa biri kesin biletsizdir. Aranması yükselenin yerini görürsün." + (bw < bh ? " Telefonu yan çevirirsen daha geniş görürsün." : "") : (bw < bh ? "Telefonu yan çevirirsen daha geniş görürsün. " : "") + "Solda sürükle: yürü. Sağda sürükle: etrafa bak. Kırmızı görev yerinde 8 saniye kıpırdamadan dur. Orada başkası varsa bekle, yoksa açığa çıkarsın. Peş peşe görev aranmanı yükseltir, beyaz işler düşürür. " + G.K + " görevi yakalanmadan bitir.");
     }
     const T2 = who && !prep;
     show("map", !!T2);
-    if (T2 && first % 6 === 0) drawMap2(who, todo, n);
+    if (T2 && first % 6 === 0) drawMap2(who, all2, n);
     const cl = run && G.role === "sk" && !prep && G.log.length > 0;
     if (cl) {
       const l = G.log.slice(-3).reverse(), key = "i" + l.map((q) => q.g + ":" + Math.floor((n - q.t) / 5)).join();
@@ -954,28 +1059,38 @@ var _a, _b;
           e.textContent = x;
           return e;
         };
-        $("jobs").replaceChildren(mk2("b", "Son hareketler"), ...l.map((q) => mk2("span", SPOT[q.g].n + ", " + Math.max(5, Math.floor((n - q.t) / 5) * 5) + " sn önce")));
+        $("jobs").replaceChildren(mk2("b", "Son hareketler"), ...l.map((q) => mk2("span", (q.lv < 2 ? SPOT[q.g].job : SPOT[q.g].n) + ", " + Math.max(5, Math.floor((n - q.t) / 5) * 5) + " sn önce")));
       }
     }
     const lst = run && G.role === "hid" && !prep && !seen;
     show("jobs", !!(lst || cl));
     if (lst) {
-      const key = G.rd.seed + ":" + h.d;
+      const key = G.rd.seed + ":" + h.d + ":" + h.lv + h.wh;
       if ($("jobs").dataset.k !== key) {
         $("jobs").dataset.k = key;
         const b = document.createElement("b");
+        const mk2 = (t2, c, x) => {
+          const e = document.createElement(t2);
+          e.className = c;
+          e.textContent = x;
+          return e;
+        }, lvl2 = mk2("div", "lv", "Aranma ");
+        for (let i = 0; i < 5; i++) lvl2.append(mk2("i", i < h.lv ? "on" : "", ""));
         b.textContent = "Görevler " + h.k + "/" + G.K;
-        $("jobs").replaceChildren(b, ...h.goals.map((q, i) => {
+        $("jobs").replaceChildren(lvl2, b, ...h.goals.map((q, i) => {
           const e = document.createElement(h.d >> i & 1 ? "s" : "span");
           e.textContent = SPOT[q].job;
           return e;
-        }));
+        }), mk2("b", "w", "Aranmayı düşür"), ...h.wh.map((q) => mk2("span", "", SPOT[q].wj)));
       }
     }
     show("spec", !!seen);
     if (seen) txt("sn", sp.n);
     show("what", !!(run && G.hold > 0));
-    if (run && G.hold > 0) txt("what", SPOT[h.goals[G.at]].job);
+    if (run && G.hold > 0) {
+      txt("what", (G.at > 99 ? SPOT[h.wh[G.at - 100]].wj : SPOT[h.goals[G.at]].job) + ", " + Math.max(1, Math.ceil(HOLD - G.hold)) + " sn");
+      $("bar").className = G.at > 99 ? "w" : "";
+    }
     show("grab", !!(run && G.role === "sk" && !prep));
     show("zoom", !!(who && !prep));
     show("bar", !!(run && G.hold > 0));
@@ -1022,9 +1137,9 @@ var _a, _b;
     }
     first++;
   };
-  var route = route2, connect = connect2, build = build2, begin = begin2, send = send2, hear = hear2, bought = bought2, notify = notify2, finish = finish2, judge = judge2, setOpt = setOpt2, lobby = lobby2, PM = PM2, batch = batch2, crowd = crowd2, pose = pose2, tag = tag2, accuse = accuse2, tap = tap2, walk = walk2, wave = wave2, puff = puff2, fit = fit2, drawMap = drawMap2, frame = frame2;
+  var route = route2, connect = connect2, build = build2, begin = begin2, send = send2, hear = hear2, bought = bought2, whites = whites2, notify = notify2, finish = finish2, judge = judge2, setOpt = setOpt2, lobby = lobby2, PM = PM2, batch = batch2, crowd = crowd2, pose = pose2, tag = tag2, accuse = accuse2, tap = tap2, walk = walk2, wave = wave2, puff = puff2, fit = fit2, drawMap = drawMap2, frame = frame2;
   const $ = (i) => document.getElementById(i), cv = $("cv");
-  const W = 2800, H = 2450, PREP = 6, NPC = 110, SHOTS = 5, V = 92, VS = 142, REACH = 140, HOLD = 2.5, CX = 1400, CZ = 1225;
+  const W = 2800, H = 2450, PREP = 6, NPC = 110, SHOTS = 5, V = 92, VS = 142, REACH = 140, HOLD = 8, CX = 1400, CZ = 1225;
   const XS = Array.from({ length: 13 }, (_, i) => 80 + 220 * i), YS = [90, 530, 990, 1450, 1910, 2370], AISLE = [80, 520, 960, 1400, 1840, 2280, 2720];
   const SNACK = [["Pamuk şeker", "Bedava pamuk şeker kap"], ["Mısır", "Mısır kovasını devir"], ["Balon", "Balonları serbest bırak"], ["Dondurma", "Dondurmayı erit"], ["Elma şekeri", "Elma şekeri yürüt"], ["Limonata", "Limonataya tuz kat"], ["Simit", "Simitleri karıştır"], ["Çilek", "Çilekleri ye"], ["Kurabiye", "Kurabiye tarifini al"], ["Karpuz", "Karpuzu sakla"], ["Oyuncak", "Ayıcığı değiştir"], ["Waffle", "Çikolata sosunu bitir"]];
   const BINA = [["Bilet Gişesi", "Bilet damgasını al"], ["Falcı", "Fal kartlarını karıştır"], ["Aynalı Salon", "Aynaya bıyık çiz"], ["Kafe", "Menüyü değiştir"], ["Fotoğrafçı", "Fotoğrafa gizlice gir"], ["Oyun Salonu", "Rekor tablosunu sil"], ["Tiyatro", "Perde ipini düğümle"], ["Hediyelik", "Etiketleri karıştır"], ["Atölye", "İngiliz anahtarını sakla"], ["Müzik Kutusu", "Şarkıyı değiştir"], ["Kostümcü", "Kostüm ödünç al"], ["Saatçi", "Saati ileri al"], ["Postane", "Mektupları karıştır"], ["Korku Evi", "Hayaleti korkut"]];
@@ -1046,7 +1161,8 @@ var _a, _b;
     for (const p of PLAZA) SPOTP.push({ x: p.x, y: p.y + 138 });
     for (let i = 0; i < 8; i++) SPOTP.push(open[i]);
   }
-  const SPOT = [...STALL, ...SPOTP.map((p, i) => ({ n: PROP[i][0], job: PROP[i][1], fx: p.x, fy: p.y + 42, ox: p.x, oy: p.y, ow: 46, oh: i === 9 ? 110 : 54, od: 34 }))];
+  const PW = ["Dilek tut", "İlanları oku", "Sesini dinle", "Eşyana bak", "Çiçekleri kokla", "Kartpostal at", "Çöpünü at", "Ritmi dinle", "Manzaraya bak", "Gücünü dene", "Su iç", "Müzik dinle"];
+  const SPOT = [...STALL.map((q) => ({ ...q, wj: q.n + (q.t < 0 ? " önünde oyalan" : " sırasında bekle") })), ...SPOTP.map((p, i) => ({ n: PROP[i][0], job: PROP[i][1], wj: PW[i], fx: p.x, fy: p.y + 42, ox: p.x, oy: p.y, ow: 46, oh: i === 9 ? 110 : 54, od: 34 }))];
   const shut = (x, y) => x < 30 || x > W - 30 || y < 30 || y > H - 30 || STALL.some((s) => x > s.fx - 122 && x < s.fx + 122 && y > s.fy - 336 && y < s.fy - 20) || PLAZA.some((p) => (x - p.x) * (x - p.x) + (y - p.y) * (y - p.y) < 15600) || SPOTP.some((p) => (x - p.x) * (x - p.x) + (y - p.y) * (y - p.y) < 900);
   const clear = (x, y, u, v) => {
     const n = Math.ceil((Math.abs(u - x) + Math.abs(v - y)) / 28);
@@ -1066,13 +1182,14 @@ var _a, _b;
     const fem = r() < 0.5, a = pick(r, TOPS), b = pick(r, TOPS), coat = r() < 0.38, hat = r() < 0.36 ? 1 + (r() * 2 | 0) : 0, skirt = fem && r() < 0.5, o = coat ? b : a;
     return { fem, skirt, hat, skin: pick(r, ["#f0c8a8", "#e2b08a", "#cf9468", "#a86f48", "#7a4a30", "#5b3524"]), top: a[0], coat: coat ? b[0] : null, tn: o[1], leg: pick(r, ["#2b3444", "#3d4a63", "#4a4038", "#6b5d4a", "#23262b", "#7c7466"]), hair: pick(r, ["#1d1512", "#3a2418", "#6a4226", "#a97a3c", "#8d8a88", "#7a3420"]), hs: fem ? pick(r, [1, 1, 2, 3]) : pick(r, [0, 0, 0, 3]), beard: !fem && r() < 0.35, sl: coat || r() < 0.5, hc: pick(r, ["#7d2f28", "#2c3e5c", "#cbb98f", "#3c3f45", "#4d6b4a"]), bag: r() < 0.5 ? 0 : 1 + (r() * 3 | 0), bc: pick(r, ["#a33a30", "#c99b35", "#2f6f86", "#6b4a34"]), shoe: pick(r, ["#e4dfd5", "#241f1d", "#6a4028", "#4a4d55"]), ht: (fem ? 0.93 : 1) + r() * 0.1 - 0.03, wd: (fem ? 0.9 : 1) + r() * 0.16 - 0.05 };
   };
+  const atSpot = (x, y, R = 95) => SPOT.some((q) => (q.fx - x) * (q.fx - x) + (q.fy - y) * (q.fy - y) < R * R);
   const at = (p, t) => {
     let i = p.i || 0;
     while (i < p.seg.length - 1 && p.seg[i].e < t) i++;
     p.i = i;
     const s = p.seg[i], k = clamp((t - s.t) / (s.e - s.t), 0, 1), mv = s.nx !== s.x || s.ny !== s.y;
     if (mv) p.f = Math.atan2(s.nx - s.x, s.ny - s.y);
-    return { x: s.x + (s.nx - s.x) * k, y: s.y + (s.ny - s.y) * k, m: mv && k < 1, f: mv ? p.f : s.y > 300 ? Math.PI : p.f || 0 };
+    return { x: s.x + (s.nx - s.x) * k, y: s.y + (s.ny - s.y) * k, m: mv && k < 1, a: !mv && !!s.j, f: mv ? p.f : s.y > 300 ? Math.PI : p.f || 0 };
   };
   let room = null, me = "me", joined = false, G = null, names = {}, gone = {}, keys = {}, stick = null, view = null, sayT = 0, lastSend = 0, yaw = 0, pitch = 0.12, zoom = 1, spec = 0, opt = { k: 5, d: 300, c: 60, t: 0 }, optSent = 0;
   const now = () => performance.now() / 1e3, el = () => now() - G.start;
@@ -1830,7 +1947,7 @@ var _a, _b;
     sc.add(m);
     return m;
   };
-  const MARK = Array.from({ length: 12 }, () => {
+  const MARK = Array.from({ length: 14 }, () => {
     const m = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1, 1, 1)), new T.LineBasicMaterial({ color: POST ? new T.Color(2, 2, 2) : "#fff", transparent: true, depthTest: false }));
     m.renderOrder = 8;
     m.visible = false;
@@ -1840,6 +1957,43 @@ var _a, _b;
   });
   const goalR = ring(54, "#e23d2e"), aimR = ring(19, "#ffe04a");
   const tags = /* @__PURE__ */ new Map();
+  const GLINE = (() => {
+    const m = new T.Sprite(new T.SpriteMaterial({ depthTest: false, fog: false, transparent: true, map: tex(128, 256, (k) => {
+      k.lineJoin = k.lineCap = "round";
+      const body = () => {
+        k.beginPath();
+        k.arc(64, 36, 20, 2.2, 0.94);
+        k.lineTo(84, 58);
+        k.quadraticCurveTo(100, 62, 101, 84);
+        k.lineTo(104, 140);
+        k.quadraticCurveTo(98, 152, 90, 140);
+        k.lineTo(88, 100);
+        k.lineTo(87, 238);
+        k.quadraticCurveTo(78, 248, 68, 238);
+        k.lineTo(64, 162);
+        k.lineTo(60, 238);
+        k.quadraticCurveTo(50, 248, 41, 238);
+        k.lineTo(40, 100);
+        k.lineTo(38, 140);
+        k.quadraticCurveTo(30, 152, 24, 140);
+        k.lineTo(27, 84);
+        k.quadraticCurveTo(28, 62, 44, 58);
+        k.closePath();
+      };
+      body();
+      k.strokeStyle = "#0b2a3199";
+      k.lineWidth = 11;
+      k.stroke();
+      body();
+      k.strokeStyle = "#fff";
+      k.lineWidth = 6;
+      k.stroke();
+    }) }));
+    m.renderOrder = 10;
+    m.visible = false;
+    sc.add(m);
+    return m;
+  })();
   const pos = (e) => {
     const b = cv.getBoundingClientRect();
     return { x: e.clientX - b.left, y: e.clientY - b.top, w: b.width, h: b.height };
