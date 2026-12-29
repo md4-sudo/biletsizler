@@ -2,7 +2,9 @@
 <html lang="tr"><head><meta charset="utf-8">
 <title>Biletsizler</title>
 <meta name="claude:search" content="A Turkish-language 3D online party game for 2 to 6 friends, set in a sunset funfair with a big wheel, carousel and snack stands. One player is the security guard; the others hide among computer-controlled visitors and quietly collect three snacks. Third-person hide and seek, blend-in-with-the-crowd game with touch and keyboard controls and a solo practice mode.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Biletsizler"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0d3b44">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#0d3b44;--sun:#ffd25a;--red:#e23d2e}
@@ -59,6 +61,20 @@ input{width:100%;padding:8px 14px;box-shadow:inset 0 0 0 2px var(--ink);backgrou
 #role h2{color:var(--sun);font-size:42px}
 #role p{max-width:32ch}
 #role.see{background:#0d3b44a8}
+#tip2{display:none;font-size:15px;font-weight:700;color:#12718a}
+@media(display-mode:browser) and (pointer:coarse){#tip2{display:block}}
+#hud{padding-top:max(8px,env(safe-area-inset-top))}
+#map{left:max(12px,env(safe-area-inset-left))}#jobs{right:max(12px,env(safe-area-inset-right))}
+#arrow{left:calc(max(12px,env(safe-area-inset-left)) + 35px)}
+#grab,#zoom{right:max(20px,env(safe-area-inset-right))}
+@media(max-height:480px){
+#hud{position:absolute;z-index:3;top:8px;left:50%;transform:translateX(-50%);min-height:0;padding:3px 16px;border-radius:14px;background:#0d3b44d9;pointer-events:none;white-space:nowrap}
+#hud b:empty{display:none}
+#map{width:104px;height:104px;top:10px}#arrow{top:118px;left:calc(max(12px,env(safe-area-inset-left)) + 28px)}#jobs{top:10px}
+#grab{bottom:max(16px,env(safe-area-inset-bottom))}#zoom{bottom:max(20px,env(safe-area-inset-bottom));right:calc(max(20px,env(safe-area-inset-right)) + 98px)}
+#spec{bottom:max(12px,env(safe-area-inset-bottom))}#say{bottom:104px}
+#card{padding:44px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))!important}
+#tip2{grid-column:1/-1;order:3}}
 </style></head><body>
 <div id="hud"><span id="task">Kalabalığa karış</span><b id="clock"></b></div>
 <div id="stage"><canvas id="cv" aria-label="Üç boyutlu lunapark oyun alanı"></canvas>
@@ -78,6 +94,7 @@ input{width:100%;padding:8px 14px;box-shadow:inset 0 0 0 2px var(--ink);backgrou
 <h2 id="res" hidden></h2>
 <p id="how">Lunaparka biletsiz girdiniz. Biri güvenlik olur; diğerleri kalabalığa karışıp görevlerini bitirir.</p>
 <input id="nick" maxlength="14" placeholder="Adın" aria-label="Adın" autocomplete="off">
+<p id="tip2">Tam ekran için: Paylaş, sonra Ana Ekrana Ekle. Oyunu oradan aç.</p>
 <p id="tip">Telefonu yan çevir, sokağı daha geniş görürsün.</p>
 <div id="opts"><label>Görev<select id="ok"><option value="2">2 görev</option><option value="3">3 görev</option><option value="4">4 görev</option><option value="5" selected>5 görev</option><option value="6">6 görev</option><option value="7">7 görev</option><option value="8">8 görev</option><option value="10">10 görev</option><option value="12">12 görev</option></select></label><label>Süre<select id="od"><option value="120">2 dakika</option><option value="180">3 dakika</option><option value="240">4 dakika</option><option value="300" selected>5 dakika</option><option value="360">6 dakika</option><option value="480">8 dakika</option><option value="600">10 dakika</option><option value="900">15 dakika</option></select></label></div>
 <input id="code" maxlength="4" placeholder="Oda kodu (varsa)" aria-label="Oda kodu" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -507,7 +524,7 @@ cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch{}const p=pos(e)
   if(e.pointerType!=='mouse'&&p.x<p.w*.5&&!stick)stick=o;else if(!view)view=o};
 cv.onpointermove=e=>{const p=pos(e),o=stick?.id===e.pointerId?stick:view?.id===e.pointerId?view:null;if(!o)return;
   o.dx=p.x-o.x;o.dy=p.y-o.y;if(Math.hypot(o.dx,o.dy)>10)o.far=true;
-  if(o===view&&o.far){yaw-=(p.x-o.lx)*.0065;pitch=clamp(pitch+(p.y-o.ly)*.004,-.12,1.1)}o.lx=p.x;o.ly=p.y};
+  if(o===view&&o.far){yaw-=(p.x-o.lx)*.0065;pitch=clamp(pitch+(p.y-o.ly)*.0028,-.1,.5)}o.lx=p.x;o.ly=p.y};
 const up=(e,ok)=>{const o=stick?.id===e.pointerId?stick:view?.id===e.pointerId?view:null;if(!o)return;if(o===stick)stick=null;else view=null;if(ok&&!o.far){const p=pos(e);tap(o.x,o.y,p.w,p.h)}};
 cv.onpointerup=e=>up(e,true);cv.onpointercancel=e=>up(e,false);
 const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
@@ -581,7 +598,7 @@ const demo=build({n:-1,seed:42,sk:'-',ids:[]},true);crowd(demo);paintSigns();
 // telefon yetişemezse kalite kendiliğinden düşer
 const QL=[1.75,1.4,1.1,.85];let lvl=0,slow=0,cnt=0;
 let bw=0,bh=0,last=now(),camD=200;
-function fit(){bw=cv.clientWidth||1;bh=cv.clientHeight||1;const pr=Math.min(devicePixelRatio||1,QL[lvl]);ren.setPixelRatio(pr);ren.setSize(bw,bh,false);FX?.size(Math.round(bw*pr),Math.round(bh*pr));cam.aspect=bw/bh;cam.fov=bw<bh?86:68;cam.updateProjectionMatrix()}
+function fit(){bw=cv.clientWidth||1;bh=cv.clientHeight||1;const pr=Math.min(devicePixelRatio||1,QL[lvl]);ren.setPixelRatio(pr);ren.setSize(bw,bh,false);FX?.size(Math.round(bw*pr),Math.round(bh*pr));cam.aspect=bw/bh;cam.fov=bw<bh?86:clamp(2*Math.atan(Math.tan(.83)/cam.aspect)*57.3,40,66);cam.updateProjectionMatrix()}
 const ro=new ResizeObserver(fit);ro.observe(cv);fit();
 document.fonts?.load('800 40px "Baloo 2"','ığşç').then(paintSigns,()=>{});
 const show=(i,v)=>{const e=$(i);if(e.hasAttribute('hidden')===v)e.toggleAttribute('hidden',!v)},txt=(i,s)=>{if($(i).textContent!==s)$(i).textContent=s};
@@ -638,7 +655,7 @@ function frame(){
   // kamera
   const who=G&&!G.end&&(G.role==='sk'?G.sk:G.role==='hid'?(out(me)?sp.o:h):null);
   let sx=0,sz=0;
-  if(who){camD+=((bw<bh?215:180)*zoom-camD)*Math.min(1,dt*6);const q=Math.cos(pitch)*camD;sx=Math.sin(yaw)*q;sz=Math.cos(yaw)*q;const hy=Math.max(8,54+Math.sin(pitch)*camD);
+  if(who){camD+=((bw<bh?215:190)*zoom-camD)*Math.min(1,dt*6);const q=Math.cos(pitch)*camD;sx=Math.sin(yaw)*q;sz=Math.cos(yaw)*q;const hy=Math.max(8,54+Math.sin(pitch)*camD);
     cam.position.set(who.x+sx,hy,who.y+sz);cam.lookAt(who.x-Math.sin(yaw)*150,64,who.y-Math.cos(yaw)*150)}
   else{const a=calm?0:Math.sin(n*.08)*.3;cam.position.set(CX+Math.sin(a)*1500,bw<bh?620:480,CZ+100+Math.cos(a)*1400);cam.lookAt(CX,bw<bh?-420:0,CZ-150)}
   // karakterle kamera arasına giren büfe saydamlaşır, kamera hiç yaklaşmaz
